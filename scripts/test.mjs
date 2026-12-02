@@ -46,15 +46,14 @@ function lineSolve(w, h, rows, cols) {
     const rec = (i, pos, cur) => {
       if (res.length > 4000) return; // cap
       if (i === clues.length) {
-        const tail = Array(n - pos).fill(0);
-        res.push(cur.concat(tail));
+        res.push(cur.concat(Array(n - cur.length).fill(0)));
         return;
       }
       const len = clues[i];
       const rem = clues.slice(i + 1).reduce((a, b) => a + b + 1, 0);
       const maxPos = n - rem - len;
       for (let p = pos; p <= maxPos; p++) {
-        const seg = Array(p - pos).fill(0).concat(Array(len).fill(1), p + len < n ? [0] : []);
+        const seg = Array(p - cur.length).fill(0).concat(Array(len).fill(1));
         rec(i + 1, p + len + 1, cur.concat(seg));
       }
     };
